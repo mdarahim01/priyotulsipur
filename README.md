@@ -10,6 +10,8 @@ Community information portal for Tulsipur (Jamalpur) — market prices, notices,
 - One-tap **বাংলা / English** switch and **dark / light** theme (both saved between visits)
 - Cinematic intro (first visit only), scroll animations, global search
 - Admin dashboard: manage all entities, prices, notices, gallery and site settings, with one-tap demo login
+- **Restore Default Data** in the admin Settings page: deleted default information can be brought back per category (or all at once) — your own added entries are never touched
+- Admin panel is fully mobile-responsive (drawer navigation, stacked forms, full-width buttons on phones)
 - **Fully responsive on mobile phones**: 1024 / 640 / 400 px breakpoints, touch-friendly buttons, no accidental horizontal scrolling, no iOS auto-zoom, home-indicator (safe-area) aware
 
 ## Repository layout
