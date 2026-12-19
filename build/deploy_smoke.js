@@ -128,8 +128,10 @@ setTimeout(() => {
   const credit = $('.pub-footer-credit a');
   ok('credit line links to portfolio', !!credit && credit.getAttribute('href') === 'https://mdarahim.vercel.app');
   ok('credit opens in new tab', !!credit && credit.getAttribute('target') === '_blank');
-  ok('footer shows contact/whatsapp number', $('#footer-contact').innerHTML.includes('+8801613720353'));
-  ok('footer whatsapp click-to-chat link', $('#footer-contact').innerHTML.includes('https://wa.me/8801613720353'));
+  ok('footer shows contact number', $('#footer-contact').innerHTML.includes('+8801613720353'));
+  ok('footer-contact has no whatsapp number line', !$('#footer-contact').innerHTML.includes('wa.me'));
+  ok('footer whatsapp icon links to chat', $('#footer-social').innerHTML.includes('wa.me/8801613720353'));
+  ok('gmail buttons open Gmail web', $('#footer-social').innerHTML.includes('mail.google.com') && $('#footer-contact').innerHTML.includes('mail.google.com'));
   ok('footer social has 4 colorful SVG logos', $('#footer-social').querySelectorAll('svg').length === 4);
 
   console.log('\n=== LOGOUT GATE ===');

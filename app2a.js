@@ -163,7 +163,7 @@ function renderSocialPublic() {
     { ico: 'f', cls: 'fb', bn: 'ফেসবুক গ্রুপ', en: 'Facebook Group', url: s.facebook, val: s.facebook },
     { ico: '▶', cls: 'yt', bn: 'ইউটিউব চ্যানেল', en: 'YouTube Channel', url: s.youtube, val: s.youtube },
     { ico: '💬', cls: 'wa', bn: 'হোয়াটসঅ্যাপ', en: 'WhatsApp', url: s.whatsapp, val: B('WhatsApp এ মেসেজ করুন', 'Message us on WhatsApp') },
-    { ico: '✉️', cls: 'em', bn: 'ইমেইল', en: 'Email', url: 'mailto:' + s.email, val: s.email },
+    { ico: '✉️', cls: 'em', bn: 'ইমেইল', en: 'Email', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + s.email, val: s.email },
     { ico: '📞', cls: 'ph', bn: 'ফোন', en: 'Phone', url: 'tel:' + String(s.phone || '').replace(/\s/g, ''), val: s.phone },
     { ico: '📍', cls: 'lo', bn: 'ঠিকানা', en: 'Address', url: '', val: pick(s, 'address') }
   ];
@@ -186,12 +186,9 @@ function renderEmergencyPublic() {
 
 function renderFooterPublic() {
   const s = DB.social;
-  const waRaw = String(s.whatsapp || '').split('wa.me/').pop().split('?')[0];
-  const waNum = waRaw ? (waRaw.charAt(0) === '+' ? waRaw : '+' + waRaw) : String(s.phone || '');
   el('footer-contact').innerHTML =
     '<li><span class="c-ico">📞</span><a class="c-link" href="tel:' + esc(String(s.phone || '').split(' ').join('')) + '">' + esc(s.phone) + '</a></li>' +
-    '<li><span class="c-ico">💬</span><a class="c-link" href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener">' + esc(waNum) + '</a></li>' +
-    '<li><span class="c-ico">✉️</span><a class="c-link" href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></li>' +
+    '<li><span class="c-ico">✉️</span><a class="c-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + esc(s.email) + '" target="_blank" rel="noopener">' + esc(s.email) + '</a></li>' +
     '<li><span class="c-ico">📍</span><span>' + esc(pick(s, 'address')) + '</span></li>';
   const ico = {
     fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.35 21v-7.2h2.42l.36-2.81h-2.78V9.2c0-.81.22-1.37 1.39-1.37h1.49V5.31c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.6 1.3-3.6 3.7v2.08H8.05v2.81h2.42V21h2.88z"/></svg>',
@@ -203,7 +200,7 @@ function renderFooterPublic() {
     '<a href="' + esc(s.facebook) + '" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">' + ico.fb + '</a>' +
     '<a href="' + esc(s.youtube) + '" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">' + ico.yt + '</a>' +
     '<a href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico.wa + '</a>' +
-    '<a href="mailto:' + esc(s.email) + '" title="Email" aria-label="Email">' + ico.gm + '</a>';
+    '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + esc(s.email) + '" target="_blank" rel="noopener" title="Email" aria-label="Email">' + ico.gm + '</a>';
 }
 
 function renderPublicAll() {
