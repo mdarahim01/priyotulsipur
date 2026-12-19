@@ -15,8 +15,8 @@ const read = (f) => fs.readFileSync(path.join(DIR, f), 'utf8');
 let html = read('index.html');
 html = html.replace('</head>', () => '<style>' + read('style.css') + '</style></head>');
 for (const f of ['app1.js', 'app2a.js', 'app2b.js', 'app2c.js', 'app3.js']) {
-  const tag = '<script src="' + f + '"></script>';
-  if (!html.includes(tag)) { console.error('MISSING TAG:', tag); process.exit(1); }
+  const tag = new RegExp('<script src="' + f + '[^"]*"><\\/script>');
+  if (!tag.test(html)) { console.error('MISSING TAG:', f); process.exit(1); }
   html = html.replace(tag, () => '<script>' + read(f) + '</script>');
 }
 
@@ -131,7 +131,9 @@ setTimeout(() => {
   ok('footer shows contact number', $('#footer-contact').innerHTML.includes('+8801613720353'));
   ok('footer-contact has no whatsapp number line', !$('#footer-contact').innerHTML.includes('wa.me'));
   ok('footer whatsapp icon links to chat', $('#footer-social').innerHTML.includes('wa.me/8801613720353'));
-  ok('gmail buttons open Gmail web', $('#footer-social').innerHTML.includes('mail.google.com') && $('#footer-contact').innerHTML.includes('mail.google.com'));
+  const gmIcon = $('#footer-social a[href*="mail.google.com"]');
+  ok('gmail icon is a real clickable link', !!gmIcon && gmIcon.getAttribute('target') === '_blank');
+  ok('gmail buttons open Gmail web', !!$('#footer-contact a[href*="mail.google.com"]'));
   ok('footer social has 4 colorful SVG logos', $('#footer-social').querySelectorAll('svg').length === 4);
 
   console.log('\n=== LOGOUT GATE ===');
