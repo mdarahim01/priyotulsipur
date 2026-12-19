@@ -59,15 +59,6 @@ function wireAdminAuth() {
       notify('error', B('লগইন ব্যর্থ', 'Login failed'), B('ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।', 'Wrong username or password.'));
     }
   });
-  /* ONE-TAP DEMO LOGIN */
-  el('adm-quick-login').addEventListener('click', () => {
-    el('adm-user').value = DB.settings.adminUsername;
-    el('adm-pass').value = DB.settings.adminPassword;
-    el('adm-remember').checked = true;
-    setAuthed(true);
-    showAdminApp();
-    notify('success', B('স্বাগতম!', 'Welcome!'), B('এক ট্যাপে প্রবেশ সফল।', 'One-tap login successful.'));
-  });
   el('adm-pw-toggle').addEventListener('click', () => {
     const inp = el('adm-pass');
     inp.type = inp.type === 'password' ? 'text' : 'password';

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Deployed-files smoke test: stitches the 7 deploy files into one HTML page,
-   boots it in jsdom, and checks public rendering, admin CRUD, one-tap login
+   boots it in jsdom, and checks public rendering, admin CRUD, form login
    safety, and the restore-defaults system.
    Usage: node deploy_smoke.js [dir-with-7-files]   (default: build/deploy) */
 'use strict';
@@ -62,11 +62,14 @@ setTimeout(() => {
   ok('emergency = 7', $$('#pub-emg-grid .pub-emg-card').length === 7);
   ok('stats = 4', $$('#pub-stats-grid .pub-stat').length === 4);
 
-  console.log('\n=== ONE-TAP LOGIN SAFETY (reported bug) ===');
+  console.log('\n=== LOGIN (one-tap button removed as requested) ===');
+  ok('one-tap button removed', !$('#adm-quick-login'));
   const before = win.localStorage.getItem('jcp_portal_db_v2');
-  ev($('#adm-quick-login'));
-  ok('admin app opens', !$('#admin-app').classList.contains('is-hidden'));
-  ok('DB untouched by one-tap login', win.localStorage.getItem('jcp_portal_db_v2') === before);
+  $('#adm-user').value = 'admin';
+  $('#adm-pass').value = 'admin123';
+  $('#adm-login-form').dispatchEvent(new win.Event('submit', { cancelable: true, bubbles: true }));
+  ok('admin app opens via sign-in form', !$('#admin-app').classList.contains('is-hidden'));
+  ok('DB untouched by login', win.localStorage.getItem('jcp_portal_db_v2') === before);
 
   console.log('\n=== RESTORE PANEL ===');
   ev($('.adm-nav-item[data-page="settings"]'));
