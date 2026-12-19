@@ -1,3 +1,6 @@
+<!-- SCROLL PROGRESS BAR -->
+<div id="scroll-progress"></div>
+
 <!-- ============================================================
      CINEMATIC INTRO SCREEN  (#cin-intro)
      ============================================================ -->
@@ -19,13 +22,13 @@
     <i style="left:96%;animation-duration:9.6s;animation-delay:2.8s"></i>
   </div>
   <div class="cin-content">
-    <div class="cin-logo">জা</div>
-    <h1 class="cin-title">জামালপুর কমিউনিটি পোর্টাল</h1>
-    <p class="cin-sub">Jamalpur Community Portal</p>
+    <div class="cin-logo">তু</div>
+    <h1 class="cin-title" id="cin-title">প্রিয় তুলসীপুর</h1>
+    <p class="cin-sub">Priyo Tulsipur</p>
     <div class="cin-rule"></div>
     <div class="cin-bar"><i></i></div>
-    <button class="ui-btn ui-btn-gold cin-enter" id="cin-enter-btn">প্রবেশ করুন &nbsp;·&nbsp; Enter</button>
-    <p class="cin-skip" id="cin-skip-btn">Skip Intro</p>
+    <button class="ui-btn ui-btn-gold shine cin-enter" id="cin-enter-btn" data-i18n="intro.enter"></button>
+    <p class="cin-skip" id="cin-skip-btn" data-i18n="intro.skip"></p>
   </div>
 </div>
 
@@ -38,39 +41,41 @@
   <header class="pub-nav" id="pub-nav">
     <div class="pub-nav-inner">
       <a class="pub-brand" href="#pub-hero">
-        <div class="pub-brand-logo">জা</div>
+        <div class="pub-brand-logo">তু</div>
         <div class="pub-brand-name">
-          <b id="nav-site-name">জামালপুর কমিউনিটি পোর্টাল</b>
-          <small>Jamalpur Community Portal</small>
+          <b id="nav-site-name">প্রিয় তুলসীপুর</b>
+          <small>Priyo Tulsipur</small>
         </div>
       </a>
       <nav class="pub-links" id="pub-links">
-        <a href="#pub-hero">হোম <small style="opacity:.6">Home</small></a>
-        <a href="#pub-market">বাজার <small style="opacity:.6">Market</small></a>
-        <a href="#pub-health">স্বাস্থ্য <small style="opacity:.6">Health</small></a>
-        <a href="#pub-education">শিক্ষা <small style="opacity:.6">Edu</small></a>
-        <a href="#pub-services">সেবা <small style="opacity:.6">Services</small></a>
-        <a href="#pub-notices">নোটিশ <small style="opacity:.6">News</small></a>
-        <a href="#pub-gallery">গ্যালারি <small style="opacity:.6">Gallery</small></a>
+        <a href="#pub-hero" data-i18n="nav.home"></a>
+        <a href="#pub-market" data-i18n="nav.market"></a>
+        <a href="#pub-health" data-i18n="nav.health"></a>
+        <a href="#pub-education" data-i18n="nav.edu"></a>
+        <a href="#pub-services" data-i18n="nav.services"></a>
+        <a href="#pub-notices" data-i18n="nav.notices"></a>
+        <a href="#pub-gallery" data-i18n="nav.gallery"></a>
       </nav>
       <div class="pub-nav-actions">
-        <button class="pub-icon-btn" id="pub-search-open" title="অনুসন্ধান / Search" aria-label="Search">🔍</button>
+        <button class="pub-icon-btn theme-btn" id="pub-theme-btn" title="Theme"><span class="t-ico">🌙</span></button>
+        <button class="pub-icon-btn lang-btn" id="pub-lang-btn" title="Language">EN</button>
+        <button class="pub-icon-btn" id="pub-search-open" title="Search" aria-label="Search">🔍</button>
         <button class="pub-admin-btn" data-open-admin>
-          <span>🔐</span><span>অ্যাডমিন</span>
+          <span>🔐</span><span class="txt" data-i18n="nav.admin"></span>
         </button>
         <button class="pub-burger" id="pub-burger" aria-label="Menu"><i></i><i></i><i></i></button>
       </div>
     </div>
     <div class="pub-mobile-menu" id="pub-mobile-menu">
-      <a href="#pub-hero">🏠 হোম · Home</a>
-      <a href="#pub-market">🛒 বাজার · Market</a>
-      <a href="#pub-health">🏥 স্বাস্থ্য · Healthcare</a>
-      <a href="#pub-education">🏫 শিক্ষা · Education</a>
-      <a href="#pub-services">🏛️ সেবা · Services</a>
-      <a href="#pub-notices">📢 নোটিশ · Notices</a>
-      <a href="#pub-gallery">🖼️ গ্যালারি · Gallery</a>
-      <a href="#pub-emergency">🚨 জরুরি নম্বর · Emergency</a>
-      <button class="pub-admin-btn" data-open-admin>🔐 অ্যাডমিন প্যানেল · Admin</button>
+      <a href="#pub-hero">🏠 <span data-i18n="nav.home"></span></a>
+      <a href="#pub-market">🛒 <span data-i18n="nav.market"></span></a>
+      <a href="#pub-health">🏥 <span data-i18n="nav.health"></span></a>
+      <a href="#pub-education">🏫 <span data-i18n="nav.edu"></span></a>
+      <a href="#pub-services">🏛️ <span data-i18n="nav.services"></span></a>
+      <a href="#pub-notices">📢 <span data-i18n="nav.notices"></span></a>
+      <a href="#pub-gallery">🖼️ <span data-i18n="nav.gallery"></span></a>
+      <a href="#pub-emergency">🚨 <span data-i18n="nav.emergency"></span></a>
+      <button class="pub-admin-btn" data-open-admin>🔐 <span data-i18n="nav.adminPanel"></span></button>
     </div>
   </header>
 
@@ -78,24 +83,32 @@
   <section class="pub-hero" id="pub-hero">
     <div class="pub-hero-bg" style="background-image:url('__IMG_HERO__')"></div>
     <div class="pub-hero-overlay"></div>
+    <div class="pub-hero-orb o1"></div>
+    <div class="pub-hero-orb o2"></div>
+    <div class="pub-hero-orb o3"></div>
     <div class="pub-hero-inner">
-      <div class="pub-hero-badge"><span class="dot"></span> স্মার্ট কমিউনিটি পোর্টাল · Digital Community Platform</div>
-      <h1 id="hero-title">জামালপুরের সব তথ্য, <span class="grad">এক জায়গায়</span></h1>
-      <p class="pub-hero-lead" id="hero-sub">বাজার, স্বাস্থ্য, শিক্ষা ও সেবার নির্ভরযোগ্য তথ্য — আপনার কমিউনিটির নিজস্ব ডিজিটাল পোর্টাল।</p>
+      <div class="pub-hero-badge"><span class="dot"></span> <span data-i18n="hero.badge"></span></div>
+      <h1 id="hero-title">তুলসীপুরের সব তথ্য, <span class="grad">এক জায়গায়</span></h1>
+      <p class="pub-hero-lead" id="hero-sub"></p>
       <div class="pub-hero-cta">
-        <a href="#pub-market" class="ui-btn ui-btn-gold">🗂️ ডিরেক্টরি দেখুন · Explore</a>
-        <a href="#pub-emergency" class="ui-btn ui-btn-ghost">🚨 জরুরি নম্বর · Emergency</a>
+        <a href="#pub-market" class="ui-btn ui-btn-gold shine">🗂️ <span data-i18n="hero.cta1"></span></a>
+        <a href="#pub-emergency" class="ui-btn ui-btn-ghost">🚨 <span data-i18n="hero.cta2"></span></a>
       </div>
       <div class="pub-hero-note">
-        <span>✅ হালনাগাদ তথ্য</span>
-        <span>📞 সরাসরি যোগাযোগ</span>
-        <span>🔄 অ্যাডমিন দ্বারা পরিচালিত</span>
+        <span>✅ <span data-i18n="hero.note1"></span></span>
+        <span>📞 <span data-i18n="hero.note2"></span></span>
+        <span>🔄 <span data-i18n="hero.note3"></span></span>
       </div>
     </div>
-    <div class="pub-scroll-hint"><div class="mouse"></div>Scroll</div>
+    <div class="pub-scroll-hint"><div class="mouse"></div><span data-i18n="hero.scroll"></span></div>
   </section>
 
-  <!-- STATS STRIP (data-driven) -->
+  <!-- MARKET PRICE TICKER -->
+  <div class="pub-ticker" id="pub-ticker">
+    <div class="pub-ticker-track" id="pub-ticker-track"></div>
+  </div>
+
+  <!-- STATS STRIP (data-driven, count-up animated) -->
   <div class="pub-stats">
     <div class="pub-stats-grid" id="pub-stats-grid"></div>
   </div>
@@ -105,13 +118,13 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Directory 01</div>
-        <h2 class="pub-sec-title">বাজার ও ব্যবসা ডিরেক্টরি<small>Market &amp; Business Directory</small></h2>
-        <p class="pub-sec-desc">স্থানীয় দোকান, ব্যবসাপ্রতিষ্ঠান ও সেবার তালিকা — সার্চ ও ক্যাটাগরি ফিল্টারসহ।</p>
+        <h2 class="pub-sec-title"><span data-i18n="market.title"></span><small data-i18n="market.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="market.desc"></p>
       </div>
       <div class="pub-sec-tools">
         <div class="pub-search">
           <span class="s-ico">🔍</span>
-          <input type="search" id="pub-market-q" placeholder="দোকান বা ব্যবসা খুঁজুন… / Search businesses…">
+          <input type="search" id="pub-market-q" data-i18n-ph="market.searchPh">
         </div>
         <div class="pub-chips" id="pub-market-chips"></div>
       </div>
@@ -123,19 +136,19 @@
       <div class="pub-price-board reveal">
         <div class="pub-price-head">
           <div>
-            <h3>📈 আজকের বাজার দর</h3>
-            <small>Today's Market Prices</small>
+            <h3>📈 <span data-i18n="price.title"></span></h3>
+            <small data-i18n="price.sub"></small>
           </div>
-          <div class="upd" id="pub-price-updated">হালনাগাদ · Updated —</div>
+          <div class="upd" id="pub-price-updated"></div>
         </div>
         <div class="pub-price-scroll">
           <table class="pub-price-table">
             <thead>
               <tr>
-                <th>পণ্য / Item</th>
-                <th>পরিমাণ / Unit</th>
-                <th>দাম / Price</th>
-                <th>পরিবর্তন / Change</th>
+                <th data-i18n="price.hItem"></th>
+                <th data-i18n="price.hUnit"></th>
+                <th data-i18n="price.hPrice"></th>
+                <th data-i18n="price.hChange"></th>
               </tr>
             </thead>
             <tbody id="pub-price-tbody"></tbody>
@@ -150,13 +163,13 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Directory 02</div>
-        <h2 class="pub-sec-title">স্বাস্থ্য সেবা ডিরেক্টরি<small>Healthcare Directory</small></h2>
-        <p class="pub-sec-desc">হাসপাতাল, ক্লিনিক, ফার্মেসি ও চিকিৎসকের তথ্য — প্রয়োজনে সরাসরি কল করুন।</p>
+        <h2 class="pub-sec-title"><span data-i18n="health.title"></span><small data-i18n="health.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="health.desc"></p>
       </div>
       <div class="pub-sec-tools">
         <div class="pub-search">
           <span class="s-ico">🔍</span>
-          <input type="search" id="pub-health-q" placeholder="হাসপাতাল, ফার্মেসি বা ডাক্তার খুঁজুন…">
+          <input type="search" id="pub-health-q" data-i18n-ph="health.searchPh">
         </div>
         <div class="pub-chips" id="pub-health-chips"></div>
       </div>
@@ -171,13 +184,13 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Directory 03</div>
-        <h2 class="pub-sec-title">শিক্ষা প্রতিষ্ঠান ডিরেক্টরি<small>Education Directory</small></h2>
-        <p class="pub-sec-desc">স্কুল, কলেজ, মাদ্রাসা ও প্রশিক্ষণ কেন্দ্রের তথ্য — ভর্তি ও যোগাযোগের নির্ভরযোগ্য ঠিকানা।</p>
+        <h2 class="pub-sec-title"><span data-i18n="edu.title"></span><small data-i18n="edu.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="edu.desc"></p>
       </div>
       <div class="pub-sec-tools">
         <div class="pub-search">
           <span class="s-ico">🔍</span>
-          <input type="search" id="pub-edu-q" placeholder="বিদ্যালয় বা প্রতিষ্ঠান খুঁজুন…">
+          <input type="search" id="pub-edu-q" data-i18n-ph="edu.searchPh">
         </div>
         <div class="pub-chips" id="pub-edu-chips"></div>
       </div>
@@ -192,13 +205,13 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Directory 04</div>
-        <h2 class="pub-sec-title">সেবা ও দপ্তর ডিরেক্টরি<small>Services &amp; Offices Directory</small></h2>
-        <p class="pub-sec-desc">সরকারি দপ্তর, ব্যাংক, উপযোগিতা সেবা ও স্থানীয় সংগঠনের তথ্য একসাথে।</p>
+        <h2 class="pub-sec-title"><span data-i18n="services.title"></span><small data-i18n="services.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="services.desc"></p>
       </div>
       <div class="pub-sec-tools">
         <div class="pub-search">
           <span class="s-ico">🔍</span>
-          <input type="search" id="pub-serv-q" placeholder="দপ্তর বা সেবা খুঁজুন…">
+          <input type="search" id="pub-serv-q" data-i18n-ph="services.searchPh">
         </div>
         <div class="pub-chips" id="pub-serv-chips"></div>
       </div>
@@ -213,30 +226,28 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Notices &amp; Info</div>
-        <h2 class="pub-sec-title">শিক্ষামূলক তথ্য ও নোটিশ<small>Educational Information &amp; Notices</small></h2>
-        <p class="pub-sec-desc">ভর্তি, পরীক্ষা, সরকারি বিজ্ঞপ্তি ও কমিউনিটি ইভেন্টের সর্বশেষ আপডেট।</p>
+        <h2 class="pub-sec-title"><span data-i18n="notices.title"></span><small data-i18n="notices.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="notices.desc"></p>
       </div>
     </div>
     <div class="pub-wrap">
-      <!-- Educational info cards -->
       <div class="pub-info-cards reveal">
         <div class="pub-info-card">
           <div class="i-ico">🎓</div>
-          <h4>শিক্ষা তথ্য কেন্দ্র</h4>
-          <p>ভর্তি প্রক্রিয়া, বৃত্তির সুযোগ ও পরীক্ষার রুটিন সম্পর্কে হালনাগাদ তথ্য এক জায়গায় সংগ্রহ করুন।</p>
+          <h4 data-i18n="notices.i1t"></h4>
+          <p data-i18n="notices.i1d"></p>
         </div>
         <div class="pub-info-card gold">
           <div class="i-ico">📚</div>
-          <h4>স্কলারশিপ ও বৃত্তি</h4>
-          <p>সরকারি ও বেসরকারি বৃত্তির আবেদন সময়সীমা ও যোগ্যতার তথ্য নিয়মিত প্রকাশিত হয়।</p>
+          <h4 data-i18n="notices.i2t"></h4>
+          <p data-i18n="notices.i2d"></p>
         </div>
         <div class="pub-info-card blue">
           <div class="i-ico">🧾</div>
-          <h4>সরকারি বিজ্ঞপ্তি</h4>
-          <p>জন্ম-মৃত্যু নিবন্ধন, জাতীয় পরিচয়পত্র ও অন্যান্য নাগরিক সেবার নির্দেশনা দেখুন।</p>
+          <h4 data-i18n="notices.i3t"></h4>
+          <p data-i18n="notices.i3d"></p>
         </div>
       </div>
-      <!-- Notices feed -->
       <div class="pub-notice-list" id="pub-notices-list"></div>
     </div>
   </section>
@@ -246,8 +257,8 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Community</div>
-        <h2 class="pub-sec-title">কমিউনিটি ও সামাজিক লিংক<small>Community &amp; Social Links</small></h2>
-        <p class="pub-sec-desc">আমাদের সাথে যুক্ত থাকুন — ফেসবুক, হোয়াটসঅ্যাপ ও ইউটিউবে কমিউনিটির সব খবর।</p>
+        <h2 class="pub-sec-title"><span data-i18n="community.title"></span><small data-i18n="community.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="community.desc"></p>
       </div>
     </div>
     <div class="pub-wrap">
@@ -260,8 +271,8 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Gallery</div>
-        <h2 class="pub-sec-title">ফটো গ্যালারি<small>Photo Gallery</small></h2>
-        <p class="pub-sec-desc">আমাদের এলাকার প্রকৃতি, বাজার, শিক্ষা ও সংস্কৃতির ঝলক — ছবিতে ক্লিক করে বড় করে দেখুন।</p>
+        <h2 class="pub-sec-title"><span data-i18n="gallery.title"></span><small data-i18n="gallery.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="gallery.desc"></p>
       </div>
       <div class="pub-sec-tools">
         <div class="pub-chips" id="pub-gallery-chips"></div>
@@ -277,13 +288,13 @@
     <div class="pub-sec-head reveal">
       <div>
         <div class="pub-kicker">Emergency</div>
-        <h2 class="pub-sec-title">জরুরি যোগাযোগ নম্বর<small>Emergency Contacts</small></h2>
-        <p class="pub-sec-desc">প্রয়োজনে সরাসরি কল করুন — সব নম্বর ট্যাপ করলেই ডায়াল হবে।</p>
+        <h2 class="pub-sec-title"><span data-i18n="emg.title"></span><small data-i18n="emg.sub"></small></h2>
+        <p class="pub-sec-desc" data-i18n="emg.desc"></p>
       </div>
     </div>
     <div class="pub-wrap">
       <div class="pub-emg-grid" id="pub-emg-grid"></div>
-      <div class="pub-emg-note">⚠️ জরুরি অবস্থায় জাতীয় জরুরি সেবা <b>৯৯৯</b> নম্বরে কল করুন — পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স সবই এক নম্বরে পাওয়া যায়।</div>
+      <div class="pub-emg-note" id="pub-emg-note"></div>
     </div>
   </section>
 
@@ -292,51 +303,51 @@
     <div class="pub-footer-grid">
       <div>
         <div class="pub-brand" style="margin-bottom:1.15rem">
-          <div class="pub-brand-logo">জা</div>
+          <div class="pub-brand-logo">তু</div>
           <div class="pub-brand-name">
-            <b style="color:#fff" id="footer-site-name">জামালপুর কমিউনিটি পোর্টাল</b>
-            <small style="color:rgba(226,182,74,.9)">Jamalpur Community Portal</small>
+            <b style="color:#fff" id="footer-site-name">প্রিয় তুলসীপুর</b>
+            <small style="color:rgba(226,182,74,.9)">Priyo Tulsipur</small>
           </div>
         </div>
-        <p id="footer-tagline">একটি স্মার্ট, সেবামুখী জনগোষ্ঠীর ডিজিটাল প্ল্যাটফর্ম। বাজার, স্বাস্থ্য, শিক্ষা ও সেবার নির্ভরযোগ্য তথ্য সবার জন্য উন্মুক্ত।</p>
+        <p id="footer-tagline"></p>
         <div class="pub-footer-social" id="footer-social"></div>
       </div>
       <div>
-        <h5>দ্রুত লিংক<small>Quick Links</small></h5>
+        <h5><span data-i18n="footer.quick"></span><small>Quick Links</small></h5>
         <ul class="pub-footer-links">
-          <li><a href="#pub-market">🛒 বাজার ডিরেক্টরি</a></li>
-          <li><a href="#pub-health">🏥 স্বাস্থ্য সেবা</a></li>
-          <li><a href="#pub-education">🏫 শিক্ষা প্রতিষ্ঠান</a></li>
-          <li><a href="#pub-services">🏛️ সেবা ও দপ্তর</a></li>
-          <li><a href="#pub-notices">📢 নোটিশ বোর্ড</a></li>
-          <li><a href="#pub-gallery">🖼️ ফটো গ্যালারি</a></li>
+          <li><a href="#pub-market">🛒 <span data-i18n="market.title"></span></a></li>
+          <li><a href="#pub-health">🏥 <span data-i18n="health.title"></span></a></li>
+          <li><a href="#pub-education">🏫 <span data-i18n="edu.title"></span></a></li>
+          <li><a href="#pub-services">🏛️ <span data-i18n="services.title"></span></a></li>
+          <li><a href="#pub-notices">📢 <span data-i18n="notices.title"></span></a></li>
+          <li><a href="#pub-gallery">🖼️ <span data-i18n="gallery.title"></span></a></li>
         </ul>
       </div>
       <div>
-        <h5>বিভাগসমূহ<small>Directories</small></h5>
+        <h5><span data-i18n="footer.dirs"></span><small>Directories</small></h5>
         <ul class="pub-footer-links">
-          <li><a href="#pub-market">ব্যবসাপ্রতিষ্ঠান</a></li>
-          <li><a href="#pub-market">আজকের বাজার দর</a></li>
-          <li><a href="#pub-health">ফার্মেসি ও ক্লিনিক</a></li>
-          <li><a href="#pub-health">চিকিৎসক তালিকা</a></li>
-          <li><a href="#pub-emergency">🚨 জরুরি নম্বর</a></li>
+          <li><a href="#pub-market" data-i18n="footer.d1"></a></li>
+          <li><a href="#pub-market" data-i18n="footer.d2"></a></li>
+          <li><a href="#pub-health" data-i18n="footer.d3"></a></li>
+          <li><a href="#pub-health" data-i18n="footer.d4"></a></li>
+          <li><a href="#pub-emergency">🚨 <span data-i18n="nav.emergency"></span></a></li>
         </ul>
       </div>
       <div>
-        <h5>যোগাযোগ<small>Contact</small></h5>
+        <h5><span data-i18n="footer.contact"></span><small>Contact</small></h5>
         <ul class="pub-footer-contact" id="footer-contact"></ul>
       </div>
     </div>
     <div class="pub-footer-bottom">
-      <div>© <span id="footer-year">2026</span> <b id="footer-copy-name">জামালপুর কমিউনিটি পোর্টাল</b> · সর্বস্বত্ব সংরক্ষিত</div>
-      <button class="pub-footer-admin" data-open-admin>🔐 অ্যাডমিন প্যানেল · Admin Panel</button>
+      <div>© <span id="footer-year">2026</span> <b id="footer-copy-name">প্রিয় তুলসীপুর</b> · <span data-i18n="footer.rights"></span></div>
+      <button class="pub-footer-admin" data-open-admin>🔐 <span data-i18n="nav.adminPanel"></span></button>
     </div>
   </footer>
 
   <!-- FLOATING LOGO -->
-  <button class="pub-fab" id="pub-fab" title="উপরে যান">
-    <span class="fab-tip">উপরে যান · Back to top</span>
-    জা
+  <button class="pub-fab" id="pub-fab">
+    <span class="fab-tip" data-i18n="fab.tip"></span>
+    তু
   </button>
 
   <!-- PUBLIC DETAIL MODAL -->
@@ -354,13 +365,13 @@
   <!-- PUBLIC GLOBAL SEARCH OVERLAY -->
   <div class="pub-search-overlay is-hidden" id="pub-search-overlay">
     <div class="pub-search-box">
-      <h3>🔎 সার্বিক অনুসন্ধান · Global Search</h3>
+      <h3>🔎 <span data-i18n="search.title"></span></h3>
       <div style="position:relative">
         <span class="s-ico2">🔍</span>
-        <input class="big" type="search" id="pub-global-q" placeholder="নাম, প্রতিষ্ঠান বা নম্বর লিখুন…">
+        <input class="big" type="search" id="pub-global-q" data-i18n-ph="search.ph">
       </div>
       <div class="pub-search-results" id="pub-global-results"></div>
-      <p style="text-align:center;color:rgba(255,255,255,.55);margin-top:1.65rem;font-size:.86rem">ESC চেপে বন্ধ করুন · Press ESC to close</p>
+      <p style="text-align:center;color:rgba(255,255,255,.55);margin-top:1.65rem;font-size:.86rem" data-i18n="search.hint"></p>
     </div>
   </div>
 
