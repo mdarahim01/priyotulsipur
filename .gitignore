@@ -1,2 +1,4 @@
 .npm/
 node_modules/
+build/deploy/
+index_slim.html

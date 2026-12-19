@@ -1,33 +1,29 @@
 # প্রিয় তুলসীপুর · Priyo Tulsipur
 
-A bilingual (বাংলা/English) village community portal — built as **one standalone `index.html`** with two fully separated applications inside it.
+Community information portal for Tulsipur (Jamalpur) — market prices, notices, health & education directories, emergency numbers, gallery, and an admin dashboard.
 
-## ✨ Features (v2)
-- 🌗 **Dark / Light mode** — one-tap toggle, remembered across visits
-- 🌐 **বাংলা / English** — one-tap language switch (UI + all content)
-- ✨ **Animations** — cinematic intro, count-up stats, market price ticker, scroll progress bar, staggered entrances, hero orbs
-- 📱 Fully responsive · 🔍 global search · 📞 tap-to-call
+**Live site (Vercel):** https://priyotulsipur.vercel.app
 
-## 🌐 Public Website (`#public-app`)
-Cinematic intro · hero · **four directories** (Market + price board · Healthcare · Education · Services) · notices · social links · photo gallery · emergency contacts · floating logo · detail modals + filters.
+## Features
 
-## 🔐 Admin Dashboard (`#admin-login` / `#admin-app`)
-- Login gate — **one-tap demo login** + remember me (demo: `admin / admin123`)
-- Dashboard overview + **7 management tabs** with full Add/Edit/Delete (bilingual fields)
-- Confirm dialogs, toast notifications, account & settings, reset demo data
-- Access: Admin button or **Alt + A** · Logout returns to the public site
+- Public portal: scrolling market-price ticker & price board, notices, shops/health/education/services directories, emergency numbers, gallery with lightbox, contact & social links
+- One-tap **বাংলা / English** switch and **dark / light** theme (both saved between visits)
+- Cinematic intro (first visit only), scroll animations, global search
+- Admin dashboard: manage all entities, prices, notices, gallery and site settings, with one-tap demo login
+- **Fully responsive on mobile phones**: 1024 / 640 / 400 px breakpoints, touch-friendly buttons, no accidental horizontal scrolling, no iOS auto-zoom, home-indicator (safe-area) aware
 
-## 🗂 Architecture
-| Root container | Purpose |
-|---|---|
-| `#cin-intro` | Cinematic intro |
-| `#public-app` | Public user website |
-| `#admin-login` | Admin authentication |
-| `#admin-app` | Private management dashboard |
+## Repository layout
 
-Both interfaces share **one centralized data layer** (LocalStorage key `jcp_portal_db_v2`) — admin changes instantly update the public site. Source lives in `build/` (`app.js` grouped into named modules, CSS split into public `.pub-*` / admin `.adm-*` conventions); `build/inject.py` assembles the final single-file `index.html` with embedded images.
+| Path | What it is |
+| --- | --- |
+| `index.html`, `style.css`, `app1.js`, `app2a.js`, `app2b.js`, `app2c.js`, `app3.js` | The live website — exactly what is deployed |
+| `assets/` | Images (loaded via `raw.githubusercontent.com`) |
+| `build/` | Authoring sources: HTML/CSS/JS parts (`part1..part5`) and inject scripts, kept for reference. The root files above are the deployable truth |
 
-> ⚠️ Frontend authentication is demo-level. Production deployments require server-side auth.
+## Admin (demo)
 
-## 🚀 Deployment
-Static site — deploy `index.html` from the repo root on Vercel (no build step).
+- Login: `admin` / `admin123` — demo-level client-side auth, for demonstration only
+
+## Notes
+
+- Static site: no backend needed; data persists in the browser (localStorage)
