@@ -62,10 +62,17 @@ setTimeout(() => {
   ok('emergency = 7', $$('#pub-emg-grid .pub-emg-card').length === 7);
   ok('stats = 4', $$('#pub-stats-grid .pub-stat').length === 4);
 
-  console.log('\n=== LOGIN (one-tap button removed as requested) ===');
+  console.log('\n=== LOGIN (one-tap removed + wrong-password error) ===');
   ok('one-tap button removed', !$('#adm-quick-login'));
-  const before = win.localStorage.getItem('jcp_portal_db_v2');
   $('#adm-user').value = 'admin';
+  $('#adm-pass').value = 'WRONG-PASSWORD';
+  $('#adm-login-form').dispatchEvent(new win.Event('submit', { cancelable: true, bubbles: true }));
+  ok('wrong password shows visible error', !$('#adm-login-error').classList.contains('is-hidden') && $('#adm-login-error').textContent.length > 5);
+  ok('admin app stays locked on wrong password', $('#admin-app').classList.contains('is-hidden'));
+  ok('error toast visible at body level', !!$('#toast-public .ui-toast'));
+  $('#adm-pass').dispatchEvent(new win.Event('input', { bubbles: true }));
+  ok('error clears when typing', $('#adm-login-error').classList.contains('is-hidden'));
+  const before = win.localStorage.getItem('jcp_portal_db_v2');
   $('#adm-pass').value = 'admin123';
   $('#adm-login-form').dispatchEvent(new win.Event('submit', { cancelable: true, bubbles: true }));
   ok('admin app opens via sign-in form', !$('#admin-app').classList.contains('is-hidden'));

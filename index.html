@@ -11,6 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
+<style>
+  .adm-login-error{background:rgba(224,68,68,.13);border:1.4px solid rgba(224,68,68,.55);color:#c0392b;border-radius:13px;padding:.82rem 1.05rem;font-size:.93rem;font-weight:600;margin:.35rem 0 .6rem;line-height:1.55}
+  [data-theme="dark"] .adm-login-error{background:rgba(224,68,68,.17);color:#ff9d9d;border-color:rgba(224,68,68,.62)}
+  .adm-login-error.shake{animation:adm-login-shake .48s}
+  @keyframes adm-login-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+</style>
+
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-progress"></div>
 
@@ -388,8 +395,6 @@
     </div>
   </div>
 
-  <!-- PUBLIC TOASTS -->
-  <div class="ui-toast-wrap" id="toast-public"></div>
 </div>
 
 
@@ -418,6 +423,7 @@
         <span data-i18n="adm.remember"></span>
       </label>
       <div class="adm-demo-hint">🔐 <span data-i18n="adm.demoHint"></span>: <b>admin / admin123</b></div>
+      <div class="adm-login-error is-hidden" id="adm-login-error" role="alert" aria-live="assertive"></div>
       <div class="adm-login-actions">
         <button class="ui-btn ui-btn-green" type="submit" style="width:100%">🔓 <span data-i18n="adm.signin"></span></button>
         <button class="ui-btn adm-login-back" type="button" data-close-admin>← <span data-i18n="adm.backSite"></span></button>
@@ -763,9 +769,10 @@
     </div>
   </div>
 
-  <!-- ADMIN TOASTS -->
-  <div class="ui-toast-wrap" id="toast-admin"></div>
 </div>
+<!-- GLOBAL TOAST LAYERS (body-level: visible on every screen, including the login page) -->
+<div class="ui-toast-wrap" id="toast-public"></div>
+<div class="ui-toast-wrap" id="toast-admin"></div>
 <script src="app1.js"></script>
 <script src="app2a.js"></script>
 <script src="app2b.js"></script>

@@ -46,6 +46,20 @@ function adminLogout() {
   notify('success', B('লগআউট সফল', 'Logged out'), B('আপনি সফলভাবে লগআউট করেছেন।', 'You have been logged out.'));
 }
 
+function showLoginError(msg) {
+  const box = el('adm-login-error');
+  box.textContent = msg;
+  box.classList.remove('is-hidden');
+  box.classList.remove('shake');
+  void box.offsetWidth;
+  box.classList.add('shake');
+}
+function hideLoginError() {
+  const box = el('adm-login-error');
+  box.classList.add('is-hidden');
+  box.classList.remove('shake');
+}
+
 function wireAdminAuth() {
   el('adm-login-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -53,9 +67,11 @@ function wireAdminAuth() {
     const p = el('adm-pass').value;
     if (u === DB.settings.adminUsername && p === DB.settings.adminPassword) {
       setAuthed(el('adm-remember').checked);
+      hideLoginError();
       showAdminApp();
       notify('success', B('স্বাগতম!', 'Welcome!'), B('অ্যাডমিন ড্যাশবোর্ডে সফলভাবে প্রবেশ করেছেন।', 'You are now in the admin dashboard.'));
     } else {
+      showLoginError(B('ইউজারনেম বা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।', 'Wrong username or password. Please try again.'));
       notify('error', B('লগইন ব্যর্থ', 'Login failed'), B('ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।', 'Wrong username or password.'));
     }
   });
@@ -63,6 +79,7 @@ function wireAdminAuth() {
     const inp = el('adm-pass');
     inp.type = inp.type === 'password' ? 'text' : 'password';
   });
+  ['adm-user', 'adm-pass'].forEach((id) => el(id).addEventListener('input', hideLoginError));
   el('adm-logout').addEventListener('click', adminLogout);
   el('adm-topbar-logout').addEventListener('click', adminLogout);
   el('adm-view-site').addEventListener('click', showPublicApp);
