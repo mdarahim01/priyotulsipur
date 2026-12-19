@@ -612,6 +612,7 @@ function renderPublicAll() {
   renderEmergencyPublic();
   renderFooterPublic();
   wireReveal();
+  wireCountUp(); /* BUGFIX: stats re-rendered after CRUD must re-arm the count-up */
 }
 
 /* ============================================================
@@ -668,6 +669,9 @@ function renderDirectorySection(name) {
   el(cfg.grid).innerHTML = filtered.length
     ? filtered.map((i) => dirCard(i, name)).join('')
     : '<div class="ui-empty" style="grid-column:1/-1"><div class="e-ico">🔍</div>' + esc(L('common.empty')) + '</div>';
+  /* BUGFIX: re-observe freshly rendered cards so filter/search re-renders
+     don't stay stuck at opacity:0 (.reveal) — "click All shows nothing" */
+  wireReveal();
 }
 
 function renderPriceBoard() {
@@ -810,6 +814,7 @@ function renderGalleryPublic() {
       '<figcaption class="pub-gal-cap"><b>' + esc(pick(g, 'title')) + '</b><span>' + esc(g.titleEn || '') + '</span></figcaption></figure>'
     ).join('')
     : '<div class="ui-empty" style="grid-column:1/-1"><div class="e-ico">🖼️</div>' + esc(L('common.empty')) + '</div>';
+  wireReveal(); /* BUGFIX: observe re-rendered gallery items (see renderDirectorySection) */
 }
 
 /* ============================================================
@@ -1327,7 +1332,11 @@ function wireAdminCrud() {
    ============================================================ */
 let revealObserver = null;
 function wireReveal() {
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) {
+    /* no IO support → everything is visible immediately */
+    $$('.reveal').forEach((n) => n.classList.add('in-view'));
+    return;
+  }
   if (!revealObserver) {
     revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
