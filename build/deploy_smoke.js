@@ -131,10 +131,10 @@ setTimeout(() => {
   ok('footer shows contact number', $('#footer-contact').innerHTML.includes('+8801613720353'));
   ok('footer-contact has no whatsapp number line', !$('#footer-contact').innerHTML.includes('wa.me'));
   ok('footer whatsapp icon links to chat', $('#footer-social').innerHTML.includes('wa.me/8801613720353'));
-  const gmIcon = $('#footer-social a[href*="mail.google.com"]');
-  ok('gmail icon is a real clickable link', !!gmIcon && gmIcon.getAttribute('target') === '_blank');
-  ok('gmail buttons open Gmail web', !!$('#footer-contact a[href*="mail.google.com"]'));
-  ok('footer social has 4 colorful SVG logos', $('#footer-social').querySelectorAll('svg').length === 4);
+  ok('gmail icon removed from social row', !$('#footer-social').innerHTML.includes('mail.google.com'));
+  const gmLink = $('#footer-contact').querySelector('a[href*="mail.google.com"]');
+  ok('gmail link kept in contact below', !!gmLink && gmLink.getAttribute('target') === '_blank');
+  ok('footer social has 3 colorful SVG logos', $('#footer-social').querySelectorAll('svg').length === 3);
 
   console.log('\n=== LOGOUT GATE ===');
   ev($('#adm-logout'));

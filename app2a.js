@@ -199,8 +199,7 @@ function renderFooterPublic() {
   el('footer-social').innerHTML =
     '<a href="' + esc(s.facebook) + '" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">' + ico.fb + '</a>' +
     '<a href="' + esc(s.youtube) + '" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">' + ico.yt + '</a>' +
-    '<a href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico.wa + '</a>' +
-    '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + esc(s.email) + '" target="_blank" rel="noopener" title="Email" aria-label="Email">' + ico.gm + '</a>';
+    '<a href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico.wa + '</a>';
 }
 
 function renderPublicAll() {
