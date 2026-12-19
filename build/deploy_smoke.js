@@ -121,6 +121,14 @@ setTimeout(() => {
   ev($('#adm-confirm-yes'));
   ok('no-op restore leaves data intact', dbLen('emergency') === 7);
 
+  console.log('\n=== OFFICIAL CONTACTS & CREDIT (requested update) ===');
+  ok('footer shows official email', $('#footer-contact').innerHTML.includes('neshatmahamud2007@gmail.com'));
+  ok('footer facebook link official', $('#footer-social').innerHTML.includes('facebook.com/tulshipurvibes'));
+  ok('footer youtube link official', $('#footer-social').innerHTML.includes('priyotulshipur'));
+  const credit = $('.pub-footer-credit a');
+  ok('credit line links to portfolio', !!credit && credit.getAttribute('href') === 'https://mdarahim.vercel.app');
+  ok('credit opens in new tab', !!credit && credit.getAttribute('target') === '_blank');
+
   console.log('\n=== LOGOUT GATE ===');
   ev($('#adm-logout'));
   ok('logout shows public app', !$('#public-app').classList.contains('is-hidden'));

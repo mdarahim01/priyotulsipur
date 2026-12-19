@@ -177,13 +177,13 @@ function saveEntityForm() {
   if (editingRef.id) {
     const idx = DB[collection].findIndex((x) => x.id === editingRef.id);
     if (idx > -1) DB[collection][idx] = Object.assign({}, DB[collection][idx], data);
-    commit('✏\ufe0f ' + meta.bn + ' আপডেট করা হ\u09dfেছে', '✏\ufe0f ' + meta.en + ' updated');
-    notify('success', B('আপডেট সফল', 'Updated'), B(meta.bn + ' সফলভাবে আপডেট হ\u09dfেছে।', meta.en + ' updated successfully.'));
+    commit('✏ ' + meta.bn + ' আপডেট করা হয়েছে', '✏ ' + meta.en + ' updated');
+    notify('success', B('আপডেট সফল', 'Updated'), B(meta.bn + ' সফলভাবে আপডেট হয়েছে।', meta.en + ' updated successfully.'));
   } else {
     data.id = uid(collection.slice(0, 3));
     DB[collection].unshift(data);
-    commit('➕ নতুন ' + meta.bn + ' যোগ করা হ\u09dfেছে', '➕ New ' + meta.en + ' added');
-    notify('success', B('যোগ সফল', 'Added'), B('নতুন ' + meta.bn + ' সফলভাবে যোগ হ\u09dfেছে।', 'New ' + meta.en + ' added successfully.'));
+    commit('➕ নতুন ' + meta.bn + ' যোগ করা হয়েছে', '➕ New ' + meta.en + ' added');
+    notify('success', B('যোগ সফল', 'Added'), B('নতুন ' + meta.bn + ' সফলভাবে যোগ হয়েছে।', 'New ' + meta.en + ' added successfully.'));
   }
   closeModal('adm-form-overlay');
   editingRef = null;
@@ -200,9 +200,9 @@ function askConfirm(title, msg, cb) {
 function deleteEntity(collection, id) {
   const meta = ENTITY_META[collection];
   const item = (DB[collection] || []).find((x) => x.id === id);
-  askConfirm(B('মুছে ফেলুন?', 'Delete?'), B('আপনি কি নিশ্চিত "', 'Are you sure you want to delete "') + ((item && (pick(item, 'name') || pick(item, 'title') || pick(item, 'item'))) || '') + B('" মুছে ফেলতে চান? ভুল করে মুছে ফেললে সেটিংস থেকে ডিফল্ট তথ্য ফিরি\u09dfে আনা যাবে।', '"? If deleted by mistake, the default information can be restored from Settings.'), () => {
+  askConfirm(B('মুছে ফেলুন?', 'Delete?'), B('আপনি কি নিশ্চিত "', 'Are you sure you want to delete "') + ((item && (pick(item, 'name') || pick(item, 'title') || pick(item, 'item'))) || '') + B('" মুছে ফেলতে চান? ভুল করে মুছে ফেললে সেটিংস থেকে ডিফল্ট তথ্য ফিরিয়ে আনা যাবে।', '"? If deleted by mistake, the default information can be restored from Settings.'), () => {
     DB[collection] = (DB[collection] || []).filter((x) => x.id !== id);
-    commit('🗑\ufe0f ' + meta.bn + ' মুছে ফেলা হ\u09dfেছে', '🗑\ufe0f ' + meta.en + ' deleted');
+    commit('🗑 ' + meta.bn + ' মুছে ফেলা হয়েছে', '🗑 ' + meta.en + ' deleted');
     notify('success', B('মুছে ফেলা হয়েছে', 'Deleted'), B(meta.bn + ' সফলভাবে মুছে ফেলা হয়েছে।', meta.en + ' deleted successfully.'));
   });
 }
@@ -228,7 +228,7 @@ function wireAdminCrud() {
       const which = rst.getAttribute('data-restore');
       const meta = RESTORE_META.find((r) => r.c === which);
       const label = meta ? B(meta.bn, meta.en) : B('সব ডিফল্ট তথ্য', 'all default information');
-      askConfirm(B('ডিফল্ট তথ্য ফিরি\u09dfে আনবেন?', 'Restore defaults?'), B('মুছে ফেলা/অনুপস্থিত ডিফল্ট তথ্য (', 'Missing default entries (') + label + B(') আবার ফিরি\u09dfে আনা হবে। আপনার নিজের তথ্য অক্ষত থাকবে।', ') will be brought back. Your own entries stay untouched.'), () => restoreDefaults(which));
+      askConfirm(B('ডিফল্ট তথ্য ফিরিয়ে আনবেন?', 'Restore defaults?'), B('মুছে ফেলা/অনুপস্থিত ডিফল্ট তথ্য (', 'Missing default entries (') + label + B(') আবার ফিরিয়ে আনা হবে। আপনার নিজের তথ্য অক্ষত থাকবে।', ') will be brought back. Your own entries stay untouched.'), () => restoreDefaults(which));
       return;
     }
     const quick = e.target.closest('[data-quick]');
@@ -264,8 +264,8 @@ function wireAdminCrud() {
     ['siteNameBn', 'siteNameEn', 'taglineBn', 'taglineEn', 'heroTitleBn', 'heroTitleEn', 'heroSubBn', 'heroSubEn'].forEach((k) => {
       if (form.elements[k]) DB.settings[k] = form.elements[k].value.trim();
     });
-    commit('⚙\ufe0f সাইট পরিচিতি আপডেট করা হ\u09dfেছে', '⚙\ufe0f Site identity updated');
-    notify('success', B('সংরক্ষিত', 'Saved'), B('সাইট পরিচিতি সফলভাবে আপডেট হ\u09dfেছে।', 'Site identity updated successfully.'));
+    commit('⚙ সাইট পরিচিতি আপডেট করা হয়েছে', '⚙ Site identity updated');
+    notify('success', B('সংরক্ষিত', 'Saved'), B('সাইট পরিচিতি সফলভাবে আপডেট হয়েছে।', 'Site identity updated successfully.'));
   });
 
   el('adm-social-form').addEventListener('submit', (e) => {
@@ -274,8 +274,8 @@ function wireAdminCrud() {
     ['facebook', 'youtube', 'whatsapp', 'email', 'phone', 'addressBn', 'addressEn'].forEach((k) => {
       if (form.elements[k]) DB.social[k] = form.elements[k].value.trim();
     });
-    commit('🔗 সোশ্যাল লিংক আপডেট করা হ\u09dfেছে', '🔗 Social links updated');
-    notify('success', B('সংরক্ষিত', 'Saved'), B('সোশ্যাল ও যোগাযোগ লিংক আপডেট হ\u09dfেছে।', 'Social and contact links updated.'));
+    commit('🔗 সোশ্যাল লিংক আপডেট করা হয়েছে', '🔗 Social links updated');
+    notify('success', B('সংরক্ষিত', 'Saved'), B('সোশ্যাল ও যোগাযোগ লিংক আপডেট হয়েছে।', 'Social and contact links updated.'));
   });
 
   el('adm-account-form').addEventListener('submit', (e) => {
@@ -284,23 +284,23 @@ function wireAdminCrud() {
     const u = form.elements.username.value.trim();
     const p = form.elements.password.value;
     const p2 = form.elements.password2.value;
-    if (!u) { notify('warn', B('ইউজারনেম প্র\u09dfোজন', 'Username required'), B('অনুগ্রহ করে ইউজারনেম লিখুন।', 'Please enter a username.')); return; }
-    if (p && p !== p2) { notify('error', B('পাসও\u09dfার্ড মিলছে না', 'Passwords differ'), B('দুটি পাসও\u09dfার্ড একই হতে হবে।', 'Both passwords must match.')); return; }
-    if (p && p.length < 4) { notify('warn', B('দুর্বল পাসও\u09dfার্ড', 'Weak password'), B('পাসও\u09dfার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।', 'Password must be at least 4 characters.')); return; }
+    if (!u) { notify('warn', B('ইউজারনেম প্রয়োজন', 'Username required'), B('অনুগ্রহ করে ইউজারনেম লিখুন।', 'Please enter a username.')); return; }
+    if (p && p !== p2) { notify('error', B('পাসওয়ার্ড মিলছে না', 'Passwords differ'), B('দুটি পাসওয়ার্ড একই হতে হবে।', 'Both passwords must match.')); return; }
+    if (p && p.length < 4) { notify('warn', B('দুর্বল পাসওয়ার্ড', 'Weak password'), B('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।', 'Password must be at least 4 characters.')); return; }
     DB.settings.adminUsername = u;
     if (p) DB.settings.adminPassword = p;
     form.elements.password.value = '';
     form.elements.password2.value = '';
-    commit('🔐 অ্যাডমিন অ্যাকাউন্ট আপডেট করা হ\u09dfেছে', '🔐 Admin account updated');
-    notify('success', B('আপডেট সফল', 'Updated'), B('অ্যাডমিন অ্যাকাউন্ট আপডেট হ\u09dfেছে।', 'Admin account updated.'));
+    commit('🔐 অ্যাডমিন অ্যাকাউন্ট আপডেট করা হয়েছে', '🔐 Admin account updated');
+    notify('success', B('আপডেট সফল', 'Updated'), B('অ্যাডমিন অ্যাকাউন্ট আপডেট হয়েছে।', 'Admin account updated.'));
   });
 
   el('adm-reset-data').addEventListener('click', () => {
-    askConfirm(B('ডেটা রিসেট?', 'Reset data?'), B('সব পরিবর্তন মুছে ডেমো ডেটা ফিরি\u09dfে আনা হবে। আপনি কি নিশ্চিত?', 'All changes will be lost and demo data restored. Continue?'), () => {
+    askConfirm(B('ডেটা রিসেট?', 'Reset data?'), B('সব পরিবর্তন মুছে ডেমো ডেটা ফিরিয়ে আনা হবে। আপনি কি নিশ্চিত?', 'All changes will be lost and demo data restored. Continue?'), () => {
       DB = seedData();
       commit('', '');
       renderSettingsForms();
-      notify('success', B('রিসেট সফল', 'Reset done'), B('ডেমো ডেটা পুনরা\u09df লোড হ\u09dfেছে।', 'Demo data has been restored.'));
+      notify('success', B('রিসেট সফল', 'Reset done'), B('ডেমো ডেটা পুনরায় লোড হয়েছে।', 'Demo data has been restored.'));
     });
   });
 
@@ -322,9 +322,9 @@ const RESTORE_META = [
   { c: 'marketPrices', ico: '📈', bn: 'বাজার দর', en: 'Market Prices' },
   { c: 'healthcare', ico: '🏥', bn: 'স্বাস্থ্য সেবা', en: 'Healthcare' },
   { c: 'education', ico: '🏫', bn: 'শিক্ষা প্রতিষ্ঠান', en: 'Education' },
-  { c: 'services', ico: '🏛\ufe0f', bn: 'সেবা/দপ্তর', en: 'Services' },
+  { c: 'services', ico: '🏛', bn: 'সেবা/দপ্তর', en: 'Services' },
   { c: 'notices', ico: '📢', bn: 'নোটিশ', en: 'Notices' },
-  { c: 'gallery', ico: '🖼\ufe0f', bn: 'গ্যালারি', en: 'Gallery' },
+  { c: 'gallery', ico: '🖼', bn: 'গ্যালারি', en: 'Gallery' },
   { c: 'emergency', ico: '🚨', bn: 'জরুরি নম্বর', en: 'Emergency' }
 ];
 
@@ -345,11 +345,11 @@ function restoreDefaults(collection) {
     }
   });
   if (!added) {
-    notify('info', B('কিছু পাও\u09dfা যা\u09dfনি', 'Nothing to restore'), B('সব ডিফল্ট তথ্য আগে থাকেই আছে — মুছে ফেলা কিছু নেই।', 'All default information is already present — nothing is missing.'));
+    notify('info', B('কিছু পাওয়া যায়নি', 'Nothing to restore'), B('সব ডিফল্ট তথ্য আগে থাকেই আছে — মুছে ফেলা কিছু নেই।', 'All default information is already present — nothing is missing.'));
     return;
   }
-  commit('♻\ufe0f ডিফল্ট তথ্য পুনরুদ্ধার করা হ\u09dfেছে', '♻\ufe0f Default information restored');
-  notify('success', B('ডিফল্ট তথ্য ফিরে এসেছে', 'Defaults restored'), B(added + ' টি ডিফল্ট তথ্য ফিরি\u09dfে আনা হ\u09dfেছে। আপনার যোগ করা তথ্য অক্ষত আছে।', added + ' default entries restored. Your own entries were kept.'));
+  commit('♻ ডিফল্ট তথ্য পুনরুদ্ধার করা হয়েছে', '♻ Default information restored');
+  notify('success', B('ডিফল্ট তথ্য ফিরে এসেছে', 'Defaults restored'), B(added + ' টি ডিফল্ট তথ্য ফিরিয়ে আনা হয়েছে। আপনার যোগ করা তথ্য অক্ষত আছে।', added + ' default entries restored. Your own entries were kept.'));
 }
 
 /** Mount the restore panel on the Settings page (generated — no static markup needed). */
@@ -362,13 +362,13 @@ function mountRestorePanel() {
   panel.className = 'adm-card';
   panel.id = 'adm-restore-panel';
   panel.innerHTML =
-    '<div class="adm-card-head"><h3>♻\ufe0f ' + esc(B('ডিফল্ট তথ্য পুনরুদ্ধার', 'Restore Default Data')) + '<small>' + esc(B('মুছে ফেলা তথ্য ফিরি\u09dfে আনুন', 'Bring back deleted information')) + '</small></h3></div>' +
+    '<div class="adm-card-head"><h3>♻ ' + esc(B('ডিফল্ট তথ্য পুনরুদ্ধার', 'Restore Default Data')) + '<small>' + esc(B('মুছে ফেলা তথ্য ফিরিয়ে আনুন', 'Bring back deleted information')) + '</small></h3></div>' +
     '<div class="adm-card-body">' +
-    '<p class="adm-restore-note">' + esc(B('কোনো তথ্য ভুলে মুছে ফেললে এখান থেকে ডিফল্ট তথ্য যেকোনো সম\u09dfে ফিরি\u09dfে আনা যা\u09df। নিচের বোতামগুলো শুধু মুছে ফেলা/অনুপস্থিত ডিফল্ট তথ্য ফিরি\u09dfে আনে — আপনার নিজের যোগ করা তথ্য বা সম্পাদনা কখনো মুছে যা\u09df না।', 'Deleted something by mistake? Bring the default information back any time. These buttons only restore missing default entries — your own additions and edits are never removed.')) + '</p>' +
+    '<p class="adm-restore-note">' + esc(B('কোনো তথ্য ভুলে মুছে ফেললে এখান থেকে ডিফল্ট তথ্য যেকোনো সময়ে ফিরিয়ে আনা যায়। নিচের বোতামগুলো শুধু মুছে ফেলা/অনুপস্থিত ডিফল্ট তথ্য ফিরিয়ে আনে — আপনার নিজের যোগ করা তথ্য বা সম্পাদনা কখনো মুছে যায় না।', 'Deleted something by mistake? Bring the default information back any time. These buttons only restore missing default entries — your own additions and edits are never removed.')) + '</p>' +
     '<div class="adm-restore-grid">' +
     RESTORE_META.map((r) => '<button type="button" class="ui-chip" data-restore="' + r.c + '">' + r.ico + ' ' + esc(B(r.bn, r.en)) + '</button>').join('') +
     '</div>' +
-    '<button type="button" class="ui-btn ui-btn-outline adm-restore-all" data-restore="all">♻\ufe0f ' + esc(B('সব ডিফল্ট তথ্য ফিরি\u09dfে আনুন', 'Restore ALL defaults')) + '</button>' +
+    '<button type="button" class="ui-btn ui-btn-outline adm-restore-all" data-restore="all">♻ ' + esc(B('সব ডিফল্ট তথ্য ফিরিয়ে আনুন', 'Restore ALL defaults')) + '</button>' +
     '</div>';
   card.parentNode.insertBefore(panel, card);
 }
@@ -415,6 +415,22 @@ function wireIntro() {
   setTimeout(finish, 5600);
 }
 
+/* ============================================================
+   OFFICIAL CONTACT LINKS (rev 20261211) — applied once per browser,
+   then left alone so admin edits to Social Links always persist
+   ============================================================ */
+const CONTACTS_REV = 20261211;
+function applyOfficialContacts() {
+  if ((DB.contactsRev || 0) >= CONTACTS_REV) return;
+  DB.contactsRev = CONTACTS_REV;
+  DB.social = Object.assign({}, DB.social, {
+    facebook: 'https://www.facebook.com/tulshipurvibes',
+    youtube: 'https://youtube.com/@priyotulshipur?si=HSPv3rOnwjKLG4UJ',
+    email: 'neshatmahamud2007@gmail.com'
+  });
+  try { localStorage.setItem('jcp_portal_db_v2', JSON.stringify(DB)); } catch (e) { /* ignore */ }
+}
+
 function init() {
   /* restore preferences first */
   let savedTheme = null;
@@ -428,6 +444,7 @@ function init() {
   $$('.lang-btn').forEach((b) => { b.textContent = state.lang === 'en' ? 'বাং' : 'EN'; });
 
   applyStaticI18n();
+  applyOfficialContacts();
   renderPublicAll();
   wirePublicNav();
   wireIntro();
