@@ -419,14 +419,16 @@ function wireIntro() {
    OFFICIAL CONTACT LINKS (rev 20261211) — applied once per browser,
    then left alone so admin edits to Social Links always persist
    ============================================================ */
-const CONTACTS_REV = 20261211;
+const CONTACTS_REV = 20261219;
 function applyOfficialContacts() {
   if ((DB.contactsRev || 0) >= CONTACTS_REV) return;
   DB.contactsRev = CONTACTS_REV;
   DB.social = Object.assign({}, DB.social, {
     facebook: 'https://www.facebook.com/tulshipurvibes',
     youtube: 'https://youtube.com/@priyotulshipur?si=HSPv3rOnwjKLG4UJ',
-    email: 'neshatmahamud2007@gmail.com'
+    email: 'neshatmahamud2007@gmail.com',
+    phone: '+8801613720353',
+    whatsapp: 'https://wa.me/8801613720353'
   });
   try { localStorage.setItem('jcp_portal_db_v2', JSON.stringify(DB)); } catch (e) { /* ignore */ }
 }

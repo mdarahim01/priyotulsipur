@@ -186,15 +186,24 @@ function renderEmergencyPublic() {
 
 function renderFooterPublic() {
   const s = DB.social;
+  const waRaw = String(s.whatsapp || '').split('wa.me/').pop().split('?')[0];
+  const waNum = waRaw ? (waRaw.charAt(0) === '+' ? waRaw : '+' + waRaw) : String(s.phone || '');
   el('footer-contact').innerHTML =
-    '<li><span class="c-ico">📞</span><span>' + esc(s.phone) + '</span></li>' +
-    '<li><span class="c-ico">✉️</span><span>' + esc(s.email) + '</span></li>' +
+    '<li><span class="c-ico">📞</span><a class="c-link" href="tel:' + esc(String(s.phone || '').split(' ').join('')) + '">' + esc(s.phone) + '</a></li>' +
+    '<li><span class="c-ico">💬</span><a class="c-link" href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener">' + esc(waNum) + '</a></li>' +
+    '<li><span class="c-ico">✉️</span><a class="c-link" href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></li>' +
     '<li><span class="c-ico">📍</span><span>' + esc(pick(s, 'address')) + '</span></li>';
+  const ico = {
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.35 21v-7.2h2.42l.36-2.81h-2.78V9.2c0-.81.22-1.37 1.39-1.37h1.49V5.31c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.6 1.3-3.6 3.7v2.08H8.05v2.81h2.42V21h2.88z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 8.8v6.4l5.6-3.2z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M12 5.6a6.3 6.3 0 0 0-5.36 9.64l-.86 3.14 3.22-.84A6.3 6.3 0 1 0 12 5.6zm0 1.55a4.75 4.75 0 1 1-2.42 8.82l-.2-.12-1.92.5.51-1.87-.13-.21a4.75 4.75 0 0 1 4.16-7.12zm-2.2 2.25c-.09 0-.24.04-.37.18-.13.14-.5.5-.5 1.22s.51 1.41.59 1.51c.08.1 1.06 1.69 2.6 2.33 1.29.52 1.55.42 1.83.39.27-.03.88-.36 1-.7.13-.34.13-.64.09-.71-.04-.06-.13-.09-.27-.17-.15-.07-.88-.43-1.01-.48-.14-.05-.24-.07-.34.07-.1.15-.39.48-.48.58-.09.1-.18.11-.33.04-.1-.07-.4-.25-.76-.48-.28-.18-.47-.4-.52-.47-.05-.07-.01-.16.04-.21.05-.05.1-.13.15-.2.05-.06.07-.11.1-.18.04-.07.02-.13-.01-.18-.03-.06-.27-.66-.37-.9-.1-.24-.2-.21-.27-.21z"/></svg>',
+    gm: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7.3c1.49 0 2.7-1.21 2.7-2.7V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.61 4.07L13 18.95V40H6.7C5.21 40 4 38.79 4 37.3V16.2z"/><path fill="#e53935" d="M35 11.2L24 19.45 13 11.2 12 17l1 6.7 11 8.25 11-8.25 1-6.7z"/><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859C9.132 8.301 8.228 8 7.298 8 4.924 8 3 9.924 3 12.298z"/><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341C38.868 8.301 39.772 8 40.702 8 43.076 8 45 9.924 45 12.298z"/></svg>'
+  };
   el('footer-social').innerHTML =
-    '<a href="' + esc(s.facebook) + '" target="_blank" rel="noopener" title="Facebook">f</a>' +
-    '<a href="' + esc(s.youtube) + '" target="_blank" rel="noopener" title="YouTube">▶</a>' +
-    '<a href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener" title="WhatsApp">💬</a>' +
-    '<a href="mailto:' + esc(s.email) + '" title="Email">✉️</a>';
+    '<a href="' + esc(s.facebook) + '" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">' + ico.fb + '</a>' +
+    '<a href="' + esc(s.youtube) + '" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">' + ico.yt + '</a>' +
+    '<a href="' + esc(s.whatsapp) + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">' + ico.wa + '</a>' +
+    '<a href="mailto:' + esc(s.email) + '" title="Email" aria-label="Email">' + ico.gm + '</a>';
 }
 
 function renderPublicAll() {

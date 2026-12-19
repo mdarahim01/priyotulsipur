@@ -128,6 +128,9 @@ setTimeout(() => {
   const credit = $('.pub-footer-credit a');
   ok('credit line links to portfolio', !!credit && credit.getAttribute('href') === 'https://mdarahim.vercel.app');
   ok('credit opens in new tab', !!credit && credit.getAttribute('target') === '_blank');
+  ok('footer shows contact/whatsapp number', $('#footer-contact').innerHTML.includes('+8801613720353'));
+  ok('footer whatsapp click-to-chat link', $('#footer-contact').innerHTML.includes('https://wa.me/8801613720353'));
+  ok('footer social has 4 colorful SVG logos', $('#footer-social').querySelectorAll('svg').length === 4);
 
   console.log('\n=== LOGOUT GATE ===');
   ev($('#adm-logout'));
